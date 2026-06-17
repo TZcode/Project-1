@@ -134,10 +134,43 @@
     .status { font-size: 0.78rem; color: #ccc; min-height: 1.1em; transition: color 0.2s; text-align: center; width: 100%; max-width: 360px; }
     .status.ok  { color: #5cb85c; }
     .status.err { color: #d9534f; }
-  </style>
+  
+    .workspace {
+      display:flex;
+      gap:24px;
+      align-items:flex-start;
+      width:100%;
+      justify-content:center;
+      flex-wrap:wrap;
+    }
+    .memo-card{
+      background:#fff;
+      border:1px solid #e8e8e8;
+      border-radius:16px;
+      padding:1rem;
+      width:320px;
+      min-height:420px;
+      box-shadow:0 4px 24px rgba(0,0,0,0.06);
+    }
+    .memo-card h2{
+      font-size:0.9rem;
+      margin-bottom:10px;
+      color:#666;
+    }
+    .memo-card textarea{
+      width:100%;
+      height:360px;
+      resize:vertical;
+      border:1px solid #ddd;
+      border-radius:8px;
+      padding:10px;
+      font-size:14px;
+    }
+
+</style>
 </head>
 <body>
-  <h1>ESP32 Servo Remote · 4 Channels</h1>
+  <div class="workspace"><div><h1>ESP32 Servo Remote · 4 Channels</h1>
 
   <div class="config-card">
     <h2>HiveMQ 配置</h2>
@@ -218,7 +251,12 @@
     </div>
   </div>
 
-  <div class="status" id="status">请先连接 MQTT</div>
+  <div class="status" id="status">请先连接 MQTT</div></div>
+  <div class="memo-card">
+    <h2>备忘录</h2>
+    <textarea>Broker: a4309d1f456042fbb2ce25305dcefbf5.s1.eu.hivemq.cloud
+Username and password: Shit6767</textarea>
+  </div></div>
 
   <script>
     // ESP32 端需要订阅下面这三个 Topic，并把收到的数字写入对应舵机角度。
